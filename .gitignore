@@ -1,0 +1,11 @@
+# Scenarios are per-user work. Only the reference scenario the skill copies is shared,
+# without its recordings (runs/ holds videos and is rewritten on every recording).
+scenarios/*
+!scenarios/example-quotation/
+scenarios/example-quotation/runs/
+__pycache__/
+config.toml
+
+.*
+!.claude
+!.gitignore

@@ -1,0 +1,19 @@
+#!/bin/sh
+# Run the scenario runner (src/osc.py) with the Python named in config.toml, e.g.
+#     ./osc run <slug> --dry
+# scripts/init.py chooses that Python: the one that runs your Odoo.
+repo=$(cd "$(dirname "$0")" && pwd)
+
+# 'python = "/path/to/python"' → /path/to/python
+python=$(sed -n 's/^[[:space:]]*python[[:space:]]*=[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}[[:space:]]*$/\1/p' \
+    "$repo/config.toml" 2>/dev/null | head -n 1)
+
+if [ -z "$python" ]; then
+    echo "No python in $repo/config.toml: run $repo/scripts/init.py first." >&2
+    exit 1
+fi
+if [ ! -x "$python" ]; then
+    echo "$python (python in $repo/config.toml) not found: run $repo/scripts/init.py to choose a Python." >&2
+    exit 1
+fi
+exec "$python" "$repo/src/osc.py" "$@"

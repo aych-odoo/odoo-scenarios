@@ -1,0 +1,8 @@
+# Local paths and settings for the scenario runner. scripts/init.py writes config.toml from this.
+community = "/home/you/odoo/community"
+enterprise = "/home/you/odoo/enterprise"
+# Python that runs odoo-bin and src/osc.py: python3 from Odoo's install guide, or your own venv's python.
+# scripts/init.py installs Playwright + Chromium into it.
+python = "/usr/bin/python3"
+# HTTP port for the scenario server (8069 is often taken by a dev server).
+port = 8070
