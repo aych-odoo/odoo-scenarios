@@ -1,0 +1,27 @@
+{
+  "title": "Create and confirm a quotation",
+  "request": "Show how a salesperson creates a quotation for an existing customer and confirms it into a sales order.",
+  "mode": "demo",
+  "status": "approved",
+  "created": "2026-11-25 06:31",
+  "modules": ["sale_management"],
+  "start_as": "admin",
+  "users": {
+    "admin": {"password": "admin"},
+    "sara": {"password": "sara", "role": "Salesperson"}
+  },
+  "steps": [
+    {"caption": "Sara, a salesperson, needs to send a quote for 5 office chairs to Gemini Furniture.", "action": "pause", "pause": 3},
+    {"caption": "Sara logs in to Odoo", "action": "login", "value": "sara"},
+    {"caption": "She opens the Sales app", "action": "click", "target": ".o_app[data-menu-xmlid='sale.sale_menu_root']"},
+    {"caption": "and starts a new quotation", "action": "click", "target": "button.o_list_button_add"},
+    {"caption": "She picks the customer", "action": "fill", "target": ".o_field_widget[name='partner_id'] input", "value": "Gemini"},
+    {"caption": "She picks the customer", "action": "click", "target": ".o-autocomplete--dropdown-item:has-text('Gemini Furniture')"},
+    {"caption": "She adds a product line", "action": "click", "target": ".o_field_x2many_list_row_add > button"},
+    {"caption": "She searches for the office chair", "action": "fill", "target": ".o_field_sol_label_text textarea, .o_field_sol_label_text input", "value": "Office Chair"},
+    {"caption": "She searches for the office chair", "action": "click", "target": ".o-autocomplete--dropdown-item:has-text('Office Chair')"},
+    {"caption": "and sets the quantity to 5", "action": "fill", "target": ".o_field_widget[name='product_uom_qty'] input", "value": "5"},
+    {"caption": "The customer agrees, so Sara confirms the quotation", "action": "click", "target": ".o_statusbar_buttons button[name='action_confirm']"},
+    {"caption": "The quotation is now a sales order", "action": "wait", "target": ".o_statusbar_status button[aria-checked='true']:has-text('Sales Order')", "pause": 3}
+  ]
+}
